@@ -1,4 +1,4 @@
-<%= form_with do |form| %>
+<% if false %><%= form_with do |form| %>
   <div>
     <%= form.label :email %>
     <%= form.email_field :email %>
@@ -12,4 +12,25 @@
     <%= form.password_field :password %>
   </div>
   <%= form.submit %>
-<% end %>
+<% end %> <% end %>
+<form action="/users" method="post" accept-charset="UTF-8" data-turbo="false">
+  <input
+  type="hidden"
+  name="authenticity_token"
+  value="<%= form_authenticity_token %>"
+  >
+
+  <div>
+    <label for="email">E-mail</label>
+    <input type="email" name="user[email]" id="email">
+  </div>
+  <div>
+    <label for="username">Username</label>
+    <input type="text" name="user[username]" id="username">
+  </div>
+  <div>
+    <label for="password">Password</label>
+    <input type="password" name="user[password]" id="password">
+  </div>
+  <input type="submit" value="Create new user">
+</form>
